@@ -7,6 +7,9 @@ const CustomVisual = preload("res://Utility/custom_visual.gd")
 var visual: AnimatedSprite2D
 var dying = false
 var has_magrela = false
+const MAGRELA_DURATION = 15.0
+const MAGRELA_SPEED_MULTIPLIER = 3.0
+var magrela_timer: Timer
 
 var movement_speed = 40.0
 var hp = 80
@@ -89,6 +92,12 @@ func _ready():
 	visual = CustomVisual.make_player()
 	visual.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(visual)
+	magrela_timer = Timer.new()
+	magrela_timer.one_shot = true
+	magrela_timer.wait_time = MAGRELA_DURATION
+	magrela_timer.process_mode = Node.PROCESS_MODE_PAUSABLE
+	magrela_timer.timeout.connect(_on_magrela_timeout)
+	add_child(magrela_timer)
 	sprite.hide()
 	upgrade_character("icespear1")
 	attack()
@@ -341,7 +350,8 @@ func upgrade_character(upgrade):
 			if not has_magrela:
 				has_magrela = true
 				visual.scale = Vector2(0.18, 0.18)
-				movement_speed *= 3.0
+				movement_speed *= MAGRELA_SPEED_MULTIPLIER
+				magrela_timer.start()
 		"tome1","tome2","tome3","tome4":
 			spell_size += 0.10
 		"scroll1","scroll2","scroll3","scroll4":
@@ -363,6 +373,15 @@ func upgrade_character(upgrade):
 	get_tree().paused = false
 	calculate_experience(0)
 	
+func _on_magrela_timeout():
+	if not has_magrela:
+		return
+	has_magrela = false
+	movement_speed /= MAGRELA_SPEED_MULTIPLIER
+	visual.scale = Vector2(0.36, 0.36) / (CustomVisual.PLAYER.get_size() / Vector2(1536, 1024))
+	if not dying:
+		visual.play("idle")
+
 func get_random_item():
 	var dblist = []
 	for i in UpgradeDb.UPGRADES:
