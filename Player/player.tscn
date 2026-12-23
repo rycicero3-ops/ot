@@ -13,6 +13,12 @@
 [ext_resource type="AudioStream" uid="uid://ca6physj6mqei" path="res://Audio/SoundEffect/Lose.ogg" id="11_28kfi"]
 [ext_resource type="PackedScene" uid="uid://b7c7gsdx2rkjm" path="res://Utility/basic_button.tscn" id="12_i8esf"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_bg"]
+bg_color = Color(0.20, 0.025, 0.035, 0.95)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_fill"]
+bg_color = Color(0.9, 0.035, 0.08, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_levelup"]
 bg_color = Color(0.12, 0.035, 0.035, 0.97)
 border_width_left = 3
@@ -158,21 +164,17 @@ text = "Level: 1"
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="HealthBar" type="TextureProgressBar" parent="."]
+[node name="HealthBar" type="ProgressBar" parent="."]
 unique_name_in_owner = true
-texture_filter = 1
 z_index = 10
-offset_left = -25.0
-offset_top = -78.0
-offset_right = 25.0
-offset_bottom = -74.0
+offset_left = -28.0
+offset_top = -82.0
+offset_right = 28.0
+offset_bottom = -78.0
 mouse_filter = 2
 show_percentage = false
-value = 100.0
-tint_under = Color(0.22, 0.035, 0.035, 0.9)
-tint_progress = Color(0.9, 0.08, 0.12, 1)
-texture_under = ExtResource("8_flesq")
-texture_progress = ExtResource("9_uker1")
+theme_override_styles/background = SubResource("StyleBoxFlat_health_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_health_fill")
 
 
 [node name="LevelUp" type="Panel" parent="GUILayer/GUI"]
