@@ -339,6 +339,7 @@ func upgrade_character(upgrade):
 		"magrela1":
 			if not has_magrela:
 				has_magrela = true
+				visual.scale = Vector2(0.18, 0.18)
 				movement_speed *= 3.0
 		"tome1","tome2","tome3","tome4":
 			spell_size += 0.10
