@@ -59,6 +59,36 @@ static func make_player() -> AnimatedSprite2D:
 	node.play("idle")
 	return node
 
+static var lula_frames: SpriteFrames
+
+static func make_lula() -> AnimatedSprite2D:
+	if lula_frames == null:
+		lula_frames = SpriteFrames.new()
+		var sheet = preload("res://Textures/custom/enemies/lula_walk_spritesheet.png")
+		var frame_size = Vector2(sheet.get_width() / 4.0, sheet.get_height())
+		lula_frames.add_animation("run")
+		lula_frames.set_animation_speed("run", 6)
+		lula_frames.set_animation_loop("run", true)
+		for frame_index in [0, 1]:
+			var frame = AtlasTexture.new()
+			frame.atlas = sheet
+			frame.region = Rect2(Vector2(frame_index * frame_size.x, 0), frame_size)
+			lula_frames.add_frame("run", frame)
+		lula_frames.add_animation("death")
+		lula_frames.set_animation_speed("death", 3)
+		lula_frames.set_animation_loop("death", false)
+		for frame_index in [2, 3]:
+			var frame = AtlasTexture.new()
+			frame.atlas = sheet
+			frame.region = Rect2(Vector2(frame_index * frame_size.x, 0), frame_size)
+			lula_frames.add_frame("death", frame)
+	var node = AnimatedSprite2D.new()
+	node.sprite_frames = lula_frames
+	node.scale = Vector2(0.12, 0.12)
+	node.position.y = -42
+	node.play("run")
+	return node
+
 static func make_enemy() -> AnimatedSprite2D:
 	if enemy_frames == null:
 		enemy_frames = SpriteFrames.new()
