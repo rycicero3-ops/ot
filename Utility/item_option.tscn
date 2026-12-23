@@ -6,11 +6,11 @@
 
 [node name="ItemOption" type="ColorRect"]
 custom_minimum_size = Vector2(396, 58)
-anchors_preset = -1
-anchor_right = 0.281
-anchor_bottom = 0.139
-offset_right = 0.159988
-offset_bottom = -0.0400047
+anchors_preset = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 396.0
+offset_bottom = 58.0
 color = Color(0.54902, 0.54902, 0.54902, 1)
 script = ExtResource("1_unejd")
 
@@ -37,8 +37,8 @@ texture = ExtResource("1_583l0")
 layout_mode = 0
 offset_left = 60.0
 offset_top = 3.0
-offset_right = 290.0
-offset_bottom = 25.0
+offset_right = 275.0
+offset_bottom = 23.0
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("2_wif5r")
 theme_override_font_sizes/font_size = 12
@@ -49,9 +49,9 @@ autowrap_mode = 3
 [node name="lbl_description" type="Label" parent="."]
 layout_mode = 0
 offset_left = 60.0
-offset_top = 26.0
+offset_top = 25.0
 offset_right = 385.0
-offset_bottom = 55.0
+offset_bottom = 56.0
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("2_wif5r")
 theme_override_font_sizes/font_size = 9
@@ -61,10 +61,11 @@ autowrap_mode = 3
 
 [node name="lbl_level" type="Label" parent="."]
 layout_mode = 0
-offset_left = 300.0
+offset_left = 278.0
 offset_top = 3.0
 offset_right = 385.0
 offset_bottom = 23.0
+horizontal_alignment = 2
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("2_wif5r")
 theme_override_font_sizes/font_size = 10
