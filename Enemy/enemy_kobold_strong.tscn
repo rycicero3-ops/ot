@@ -7,8 +7,8 @@
 [ext_resource type="AudioStream" uid="uid://bi7t7cjthnhhc" path="res://Audio/SoundEffect/enemy_hit.ogg" id="5_tph6t"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_24u87"]
-radius = 3.0
-height = 12.0
+radius = 2.0
+height = 10.0
 
 [sub_resource type="Animation" id="Animation_xfnyu"]
 length = 0.001
@@ -49,10 +49,10 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rborl"]
-size = Vector2(23, 31)
+size = Vector2(55, 86)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ucec4"]
-size = Vector2(15, 21)
+size = Vector2(10, 16)
 
 [node name="enemy_kobold_strong" type="CharacterBody2D"]
 collision_layer = 5
@@ -66,7 +66,7 @@ enemy_damage = 2
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_xd60h")
 hframes = 4
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.12, 0.12)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(1, 3)
@@ -82,14 +82,14 @@ collision_mask = 4
 HurtBoxType = 1
 
 [node name="CollisionShape2D" parent="HurtBox" index="0"]
-position = Vector2(0.5, 0.5)
+position = Vector2(1, -30)
 shape = SubResource("RectangleShape2D_rborl")
 
 [node name="HitBox" parent="." instance=ExtResource("4_e7l5k")]
 collision_layer = 2
 
 [node name="CollisionShape2D" parent="HitBox" index="0"]
-position = Vector2(0.5, 1.5)
+position = Vector2(1, 3)
 shape = SubResource("RectangleShape2D_ucec4")
 
 [node name="snd_hit" type="AudioStreamPlayer2D" parent="."]
