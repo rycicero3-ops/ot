@@ -1,0 +1,47 @@
+name: Build Windows game
+
+on:
+  push:
+    branches:
+      - custom-visuals
+  workflow_dispatch:
+
+jobs:
+  export-windows:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.8
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q Godot_v4.8-stable_linux.x86_64.zip
+          sudo mv Godot_v4.8-stable_linux.x86_64 /usr/local/bin/godot
+          sudo chmod +x /usr/local/bin/godot
+
+      - name: Install export templates
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz
+          mkdir -p ~/.local/share/godot/export_templates/4.8.stable
+          unzip -q Godot_v4.8-stable_export_templates.tpz -d /tmp/godot-templates
+          cp -a /tmp/godot-templates/templates/. ~/.local/share/godot/export_templates/4.8.stable/
+
+      - name: Import project and export Windows build
+        run: |
+          mkdir -p build
+          godot --headless --editor --path . --import
+          godot --headless --path . --export-release "Windows Desktop" build/HenriquezOath.exe
+
+      - name: Package build
+        run: |
+          cd build
+          zip -q HenriquezOath-Windows.zip HenriquezOath.exe
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: HenriquezOath-Windows
+          path: build/HenriquezOath-Windows.zip
+          if-no-files-found: error
+          retention-days: 14
