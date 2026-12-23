@@ -244,6 +244,14 @@ const UPGRADES = {
 		"prerequisite": ["ring1"],
 		"type": "upgrade"
 	},
+	"magrela1": {
+		"icon": "res://Textures/custom/skills/Gemini_Generated_Image (2).png",
+		"displayname": "Magrela",
+		"details": "Monta na bicicleta e aumenta a velocidade de movimento em 200%",
+		"level": "Habilidade especial",
+		"prerequisite": [],
+		"type": "upgrade"
+	},
 	"food": {
 		"icon": "res://Textures/custom/skills/fries.tres",
 		"displayname": "Batata frita",
