@@ -92,6 +92,29 @@ func _ready():
 	set_expbar(experience, calculate_experiencecap())
 	_on_hurt_box_hurt(0,0,0)
 
+func _input(event):
+	if event.is_action_pressed("pause") and not event.is_echo():
+		if dying or levelPanel.visible:
+			return
+		_toggle_pause()
+
+func _toggle_pause():
+	var pause_panel = get_node("%PausePanel")
+	if pause_panel.visible:
+		pause_panel.hide()
+		get_tree().paused = false
+	else:
+		pause_panel.show()
+		get_tree().paused = true
+
+func _on_pause_resume_pressed():
+	get_node("%PausePanel").hide()
+	get_tree().paused = false
+
+func _on_pause_menu_pressed():
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://TitleScreen/menu.tscn")
+
 func _physics_process(delta):
 	if get_tree().paused:
 		return
