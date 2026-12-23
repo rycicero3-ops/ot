@@ -1,5 +1,5 @@
 6d3b77f294a95ad2bb592a87da89201d
-::res://::1798037609
+::res://::1798058770
 icon.svg::CompressedTexture2D::1730451811002220422::1717904380::1798027763::1::::<><><>0<>0<>5beb62812e19bc6191386e4ca3148f18<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 ::res://Audio/::1798027591
 ::res://Audio/GUI/::1798027763
@@ -18,13 +18,13 @@ Lose.ogg::AudioStreamOggVorbis::4837761622028604864::1717904380::1798027763::1::
 tornado.ogg::AudioStreamOggVorbis::1260143059858838358::1717904380::1798027763::1::::<><><>0<>0<>dbd387cb03754b081555a9e43ba6c927<>res://.godot/imported/tornado.ogg-905b83d8ef1ce0aac3ced9ac6eac1455.oggvorbisstr::
 Victory.wav::AudioStreamWAV::3344226589942656187::1717904380::1798027763::1::::<><><>0<>0<>7e9c43fbc6e3f7bf3e41b78985780a62<>res://.godot/imported/Victory.wav-bd3be9d6414a4a02503c4b72ad5dc7da.sample::
 woosh.wav::AudioStreamWAV::5510730769330180881::1717904380::1798027763::1::::<><><>0<>0<>c4e1224f579a6fb2db2f534cb5f8755a<>res://.godot/imported/woosh.wav-ab061df73379afad44a9e04e929634d6.sample::
-::res://Enemy/::1798037591
-enemy.gd::GDScript::8175239283733411860::1798034481::0::1::::<>CharacterBody2D<><>0<>0<><>::
-enemy_cyclops.tscn::PackedScene::3391669273859432399::1717904380::0::1::::<><><>0<>0<><>::res://Enemy/enemy.gd<>uid://b4tu8mxdnvsy1::::res://Textures/Enemy/cyclops.png<>uid://xy3cvpwdy828::::res://Utility/hurt_box.tscn<>uid://uhr6mtuisqm1::::res://Utility/hit_box.tscn<>uid://bi7t7cjthnhhc::::res://Audio/SoundEffect/enemy_hit.ogg
-enemy_juggernaut.tscn::PackedScene::496021227581763643::1717904380::0::1::::<><><>0<>0<><>::res://Enemy/enemy.gd<>uid://blpjl8raquq2s::::res://Textures/Enemy/juggernaut.png<>uid://xy3cvpwdy828::::res://Utility/hurt_box.tscn<>uid://uhr6mtuisqm1::::res://Utility/hit_box.tscn<>uid://bi7t7cjthnhhc::::res://Audio/SoundEffect/enemy_hit.ogg
-enemy_kobold_strong.tscn::PackedScene::2500428672263140551::1798037591::0::1::::<><><>0<>0<><>::res://Enemy/enemy.gd<>res://Textures/custom/enemies/pregos_walk_spritesheet.png<>uid://xy3cvpwdy828::::res://Utility/hurt_box.tscn<>uid://uhr6mtuisqm1::::res://Utility/hit_box.tscn<>uid://bi7t7cjthnhhc::::res://Audio/SoundEffect/enemy_hit.ogg
+::res://Enemy/::1798058762
+enemy.gd::GDScript::8175239283733411860::1798058502::0::1::::<>CharacterBody2D<><>0<>0<><>::
+enemy_cyclops.tscn::PackedScene::3391669273859432399::1798058762::0::1::::<><><>0<>0<><>::res://Enemy/enemy.gd<>res://Textures/custom/enemies/cyclops_carteira.png<>uid://xy3cvpwdy828::::res://Utility/hurt_box.tscn<>uid://uhr6mtuisqm1::::res://Utility/hit_box.tscn<>uid://bi7t7cjthnhhc::::res://Audio/SoundEffect/enemy_hit.ogg
+enemy_juggernaut.tscn::PackedScene::496021227581763643::1798058502::0::1::::<><><>0<>0<><>::res://Enemy/enemy.gd<>uid://blpjl8raquq2s::::res://Textures/Enemy/juggernaut.png<>uid://xy3cvpwdy828::::res://Utility/hurt_box.tscn<>uid://uhr6mtuisqm1::::res://Utility/hit_box.tscn<>uid://bi7t7cjthnhhc::::res://Audio/SoundEffect/enemy_hit.ogg
+enemy_kobold_strong.tscn::PackedScene::2500428672263140551::1798058502::0::1::::<><><>0<>0<><>::res://Enemy/enemy.gd<>res://Textures/custom/enemies/pregos_walk_spritesheet.png<>uid://xy3cvpwdy828::::res://Utility/hurt_box.tscn<>uid://uhr6mtuisqm1::::res://Utility/hit_box.tscn<>uid://bi7t7cjthnhhc::::res://Audio/SoundEffect/enemy_hit.ogg
 enemy_kobold_weak.tscn::PackedScene::465267648240587315::1798034481::0::1::::<><><>0<>0<><>::res://Enemy/enemy.gd<>uid://bb2tqmla8xdg8::::res://Textures/Enemy/kolbold_weak.png<>uid://xy3cvpwdy828::::res://Utility/hurt_box.tscn<>uid://uhr6mtuisqm1::::res://Utility/hit_box.tscn<>uid://bi7t7cjthnhhc::::res://Audio/SoundEffect/enemy_hit.ogg
-enemy_super.tscn::PackedScene::3732277711477256826::1717904380::0::1::::<><><>0<>0<><>::res://Enemy/enemy.gd<>uid://ce0hue7fwpa3a::::res://Textures/Enemy/giant_amoeba_new.png<>uid://xy3cvpwdy828::::res://Utility/hurt_box.tscn<>uid://uhr6mtuisqm1::::res://Utility/hit_box.tscn<>uid://bi7t7cjthnhhc::::res://Audio/SoundEffect/enemy_hit.ogg
+enemy_super.tscn::PackedScene::3732277711477256826::1798058502::0::1::::<><><>0<>0<><>::res://Enemy/enemy.gd<>uid://ce0hue7fwpa3a::::res://Textures/Enemy/giant_amoeba_new.png<>uid://xy3cvpwdy828::::res://Utility/hurt_box.tscn<>uid://uhr6mtuisqm1::::res://Utility/hit_box.tscn<>uid://bi7t7cjthnhhc::::res://Audio/SoundEffect/enemy_hit.ogg
 explosion.gd::GDScript::4307855937996598763::1717904380::0::1::::<>Sprite2D<><>0<>0<><>::
 explosion.tscn::PackedScene::5124080605965701038::1717904380::0::1::::<><><>0<>0<><>::uid://1ssvsta63i3h::::res://Textures/Enemy/explosion_pixelfied.png<>res://Enemy/explosion.gd<>uid://bkehg6pw6gs2h::::res://Audio/SoundEffect/enemy_death.ogg
 ::res://Font/::1798027763
@@ -55,7 +55,8 @@ spatula.svg::CompressedTexture2D::1742336616086583031::1798034481::1798035105::1
 Sprite de Cliente Fast-Food em Pixel Art.png::CompressedTexture2D::409565049523597877::1797972699::1798035105::1::::<><><>0<>0<>f555a669a22614de9bf519571c88c3d7<>res://.godot/imported/Sprite de Cliente Fast-Food em Pixel Art.png-2b5f2578ca2b318e617bbaeaca1e12ef.ctex::
 Sprite de Personagem em Animação de Respiração.png::CompressedTexture2D::369197015400973467::1797974871::1798035105::1::::<><><>0<>0<>841f6d2bef0c4c6608a400c864e7b43f<>res://.godot/imported/Sprite de Personagem em Animação de Respiração.png-2b0f9d577b41411c2fc9bf8510633d31.ctex::
 Spritesheet de Corrida em Pixel Art.png::CompressedTexture2D::7450662036057755485::1797971384::1798035105::1::::<><><>0<>0<>d12687c1abb832ae98dcbb42e04e2aaa<>res://.godot/imported/Spritesheet de Corrida em Pixel Art.png-f61abfd28d56c788cd81e2767ffb2ab8.ctex::
-::res://Textures/custom/enemies/::1798037005
+::res://Textures/custom/enemies/::1798058441
+cyclops_carteira.png::CompressedTexture2D::5124355175971380292::1798058408::1798058771::1::::<><><>0<>0<>1eae0b83ebbbe45c95246f591bf2321c<>res://.godot/imported/cyclops_carteira.png-c643d1f0dc161723e7676cf8d5d85823.ctex::
 kolbold_strong_pregos.png::CompressedTexture2D::8914974846548235316::1798035834::1798036014::1::::<><><>0<>0<>fa50aec27d67532ffacc4de6171ad433<>res://.godot/imported/kolbold_strong_pregos.png-33743fa2957bafb84d5e24c5758d17b2.ctex::
 pregos_walk_spritesheet.png::CompressedTexture2D::4090638028539456797::1798036986::1798037005::1::::<><><>0<>0<>9556ca338a27feac404587159b3b2e47<>res://.godot/imported/pregos_walk_spritesheet.png-2f35049db46e5b6c4fae7de63ec48a10.ctex::
 ::res://Textures/custom/map/::1798035105
