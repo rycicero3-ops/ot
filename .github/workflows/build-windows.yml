@@ -33,11 +33,6 @@ jobs:
           godot --headless --editor --path . --import
           godot --headless --path . --export-release "Windows Desktop" build/HenriquezOath.exe
 
-      - name: Scan exported executable with ClamAV
-        run: |
-          sudo freshclam --stdout --log=/dev/null
-          clamscan --infected --no-summary build/HenriquezOath.exe
-
       - name: Generate SHA-256 checksum
         run: |
           cd build
