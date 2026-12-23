@@ -245,7 +245,7 @@ const UPGRADES = {
 		"type": "upgrade"
 	},
 	"magrela1": {
-		"icon": "res://Textures/custom/skills/Gemini_Generated_Image (2).png",
+		"icon": "res://Textures/custom/skills/magrela.tres",
 		"displayname": "Magrela",
 		"details": "Monta na bicicleta e aumenta a velocidade de movimento em 200%",
 		"level": "Habilidade especial",
