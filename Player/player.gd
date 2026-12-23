@@ -6,6 +6,7 @@ var pause_open = false
 const CustomVisual = preload("res://Utility/custom_visual.gd")
 var visual: AnimatedSprite2D
 var dying = false
+var has_magrela = false
 
 var movement_speed = 40.0
 var hp = 80
@@ -139,7 +140,9 @@ func movement():
 
 	if visual.animation != "attack" or not visual.is_playing():
 		visual.flip_h = last_facing_left
-		if mov != Vector2.ZERO:
+		if has_magrela:
+			visual.play("magrela")
+		elif mov != Vector2.ZERO:
 			visual.play("run")
 		else:
 			visual.play("idle")
@@ -333,6 +336,10 @@ func upgrade_character(upgrade):
 			armor += 1
 		"speed1","speed2","speed3","speed4":
 			movement_speed += 20.0
+		"magrela1":
+			if not has_magrela:
+				has_magrela = true
+				movement_speed *= 3.0
 		"tome1","tome2","tome3","tome4":
 			spell_size += 0.10
 		"scroll1","scroll2","scroll3","scroll4":
