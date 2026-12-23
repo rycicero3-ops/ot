@@ -33,6 +33,8 @@ func _ready():
 		add_child(visual)
 		sprite.hide()
 	elif scene_file_path == "res://Enemy/enemy_juggernaut.tscn":
+		# The arena pathfinder routes Lula around obstacles; disable direct obstacle-body blocking so his wider body cannot snag on corners.
+		collision_mask &= ~16
 		visual = CustomVisual.make_lula()
 		add_child(visual)
 		sprite.hide()
