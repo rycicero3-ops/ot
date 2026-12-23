@@ -42,7 +42,7 @@ var additional_attacks = 0
 #IceSpear
 var icespear_ammo = 0
 var icespear_baseammo = 0
-var icespear_attackspeed = 0.9
+var icespear_attackspeed = 1.2
 var icespear_level = 0
 
 #Tornado
