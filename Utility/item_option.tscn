@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://cb4e8g30xxp5u" path="res://Font/tenderness.otf" id="2_wif5r"]
 
 [node name="ItemOption" type="ColorRect"]
-custom_minimum_size = Vector2(180, 50)
+custom_minimum_size = Vector2(396, 58)
 anchors_preset = -1
 anchor_right = 0.281
 anchor_bottom = 0.139
@@ -65,7 +65,7 @@ offset_right = 177.0
 offset_bottom = 23.0
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("2_wif5r")
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 10
 text = "level: 1"
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
