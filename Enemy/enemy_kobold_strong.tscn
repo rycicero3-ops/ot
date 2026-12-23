@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=3 uid="uid://bbvhxvk65o8el"]
 
 [ext_resource type="Script" path="res://Enemy/enemy.gd" id="1_dnf7l"]
-[ext_resource type="Texture2D" path="res://Textures/custom/enemies/kolbold_strong_pregos.png" id="2_xd60h"]
+[ext_resource type="Texture2D" path="res://Textures/custom/enemies/pregos_walk_spritesheet.png" id="2_xd60h"]
 [ext_resource type="PackedScene" uid="uid://xy3cvpwdy828" path="res://Utility/hurt_box.tscn" id="3_avoap"]
 [ext_resource type="PackedScene" uid="uid://uhr6mtuisqm1" path="res://Utility/hit_box.tscn" id="4_e7l5k"]
 [ext_resource type="AudioStream" uid="uid://bi7t7cjthnhhc" path="res://Audio/SoundEffect/enemy_hit.ogg" id="5_tph6t"]
@@ -36,10 +36,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3, 0.6),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 0]
+"values": [0, 1, 2, 3, 0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_regpg"]
@@ -65,8 +65,8 @@ enemy_damage = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_xd60h")
-hframes = 1
-scale = Vector2(0.06, 0.06)
+hframes = 4
+scale = Vector2(0.5, 0.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(1, 3)
