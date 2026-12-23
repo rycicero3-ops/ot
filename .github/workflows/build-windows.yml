@@ -39,7 +39,7 @@ jobs:
           sudo apt-get install -y clamav
           sudo systemctl stop clamav-freshclam || true
           mkdir -p /tmp/clamav-db
-          freshclam --stdout --datadir=/tmp/clamav-db
+          sudo freshclam --stdout --log=/dev/null --datadir=/tmp/clamav-db
           clamscan --database=/tmp/clamav-db --infected --no-summary build/HenriquezOath.exe
 
       - name: Generate SHA-256 checksum
