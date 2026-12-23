@@ -15,6 +15,7 @@ collision_mask = 0
 script = ExtResource("1_x0aq0")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_7stu1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
