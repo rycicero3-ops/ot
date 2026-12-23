@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 
 var movement_speed = 40.0
+var magrela_active = false
+const MAGRELA_TEXTURE_PATH = "res://Textures/custom/skills/magrela.png"
 var hp = 80
 var maxhp = 80
 var last_movement = Vector2.UP
@@ -290,6 +292,14 @@ func upgrade_character(upgrade):
 			spell_cooldown += 0.05
 		"ring1","ring2":
 			additional_attacks += 1
+		"magrela":
+			magrela_active = true
+			movement_speed *= 3.0
+			sprite.texture = load(MAGRELA_TEXTURE_PATH)
+			sprite.hframes = 4
+			sprite.vframes = 1
+			sprite.frame = 0
+			sprite.scale = Vector2(0.0615, 0.0615)
 		"food":
 			hp += 20
 			hp = clamp(hp,0,maxhp)
