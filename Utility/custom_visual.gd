@@ -84,7 +84,7 @@ static func make_lula() -> AnimatedSprite2D:
 			lula_frames.add_frame("death", frame)
 	var node = AnimatedSprite2D.new()
 	node.sprite_frames = lula_frames
-	node.scale = Vector2(0.12, 0.12)
+	node.scale = Vector2(0.15, 0.15)
 	node.position.y = -42
 	node.play("run")
 	return node
