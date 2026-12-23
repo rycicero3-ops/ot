@@ -48,6 +48,7 @@ radius = 50.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_6vwp8"]
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
+process_mode = 3
 motion_mode = 1
 script = ExtResource("1_37q80")
 
@@ -62,6 +63,7 @@ position = Vector2(2, 3)
 shape = SubResource("CapsuleShape2D_nffdp")
 
 [node name="walkTimer" type="Timer" parent="."]
+process_mode = 1
 unique_name_in_owner = true
 wait_time = 0.2
 one_shot = true
@@ -75,6 +77,7 @@ position = Vector2(2, 3)
 shape = SubResource("RectangleShape2D_yfi4i")
 
 [node name="Attack" type="Node2D" parent="."]
+process_mode = 1
 
 [node name="IceSpearTimer" type="Timer" parent="Attack"]
 unique_name_in_owner = true
