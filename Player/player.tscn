@@ -13,6 +13,25 @@
 [ext_resource type="AudioStream" uid="uid://ca6physj6mqei" path="res://Audio/SoundEffect/Lose.ogg" id="11_28kfi"]
 [ext_resource type="PackedScene" uid="uid://b7c7gsdx2rkjm" path="res://Utility/basic_button.tscn" id="12_i8esf"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_levelup"]
+bg_color = Color(0.12, 0.035, 0.035, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.82, 0.08, 0.12, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+bg_color = Color(0.78, 0.035, 0.08, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nffdp"]
 radius = 4.0
 height = 16.0
@@ -224,7 +243,7 @@ text = "00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CollectedWeapons" type="GridContainer" parent="GUILayer/GUI"]
+[node name="WeaponsLabel" type="Label" parent="GUILayer/GUI"]\nlayout_mode = 0\noffset_left = 10.0\noffset_top = 36.0\noffset_right = 150.0\noffset_bottom = 52.0\ntheme_override_fonts/font = ExtResource("6_okx7u")\ntheme_override_font_sizes/font_size = 10\ntheme_override_colors/font_color = Color(1, 0.82, 0.2, 1)\ntext = "ARMAS"\n\n[node name="CollectedWeapons" type="GridContainer" parent="GUILayer/GUI"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -233,7 +252,7 @@ offset_right = 208.0
 offset_bottom = 40.0
 columns = 10
 
-[node name="CollectedUpgrades" type="GridContainer" parent="GUILayer/GUI"]
+[node name="UpgradesLabel" type="Label" parent="GUILayer/GUI"]\nlayout_mode = 0\noffset_left = 10.0\noffset_top = 124.0\noffset_right = 150.0\noffset_bottom = 140.0\ntheme_override_fonts/font = ExtResource("6_okx7u")\ntheme_override_font_sizes/font_size = 10\ntheme_override_colors/font_color = Color(1, 0.82, 0.2, 1)\ntext = "MELHORIAS"\n\n[node name="CollectedUpgrades" type="GridContainer" parent="GUILayer/GUI"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
