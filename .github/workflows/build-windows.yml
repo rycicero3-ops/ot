@@ -37,10 +37,15 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clamav
-          sudo systemctl stop clamav-freshclam || true
-          mkdir -p /tmp/clamav-db
-          sudo freshclam --stdout --log=/dev/null --datadir=/tmp/clamav-db
-          clamscan --database=/tmp/clamav-db --infected --no-summary build/HenriquezOath.exe
+          mkdir -p "$RUNNER_TEMP/clamav-db"
+          cat > "$RUNNER_TEMP/freshclam.conf" <<EOF
+          DatabaseDirectory $RUNNER_TEMP/clamav-db
+          UpdateLogFile $RUNNER_TEMP/freshclam.log
+          PidFile $RUNNER_TEMP/freshclam.pid
+          DatabaseMirror database.clamav.net
+          EOF
+          freshclam --config-file="$RUNNER_TEMP/freshclam.conf" --stdout
+          clamscan --database="$RUNNER_TEMP/clamav-db" --infected --no-summary build/HenriquezOath.exe
 
       - name: Generate SHA-256 checksum
         run: |
