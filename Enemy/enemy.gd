@@ -32,6 +32,10 @@ func _ready():
 		visual = CustomVisual.make_enemy()
 		add_child(visual)
 		sprite.hide()
+	elif scene_file_path == "res://Enemy/enemy_juggernaut.tscn":
+		visual = CustomVisual.make_lula()
+		add_child(visual)
+		sprite.hide()
 	else:
 		anim.play("walk")
 	hitBox.damage = enemy_damage
@@ -68,8 +72,15 @@ func death():
 	dying = true
 	emit_signal("remove_from_array",self)
 	if is_instance_valid(visual):
-		var corpse = CustomVisual.make_enemy()
-		corpse.position = position
+		var corpse: AnimatedSprite2D
+		if scene_file_path == "res://Enemy/enemy_juggernaut.tscn":
+			corpse = CustomVisual.make_lula()
+			corpse.sprite_frames = visual.sprite_frames
+			corpse.scale = visual.scale
+			corpse.position = visual.position + position
+		else:
+			corpse = CustomVisual.make_enemy()
+			corpse.position = position
 		corpse.flip_h = visual.flip_h
 		corpse.play("death")
 		corpse.animation_finished.connect(corpse.queue_free)
