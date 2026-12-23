@@ -244,6 +244,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="WeaponsLabel" type="Label" parent="GUILayer/GUI"]
+visible = false
 layout_mode = 0
 offset_left = 10.0
 offset_top = 36.0
@@ -255,6 +256,7 @@ theme_override_colors/font_color = Color(1, 0.82, 0.2, 1)
 text = "ARMAS"
 
 [node name="CollectedWeapons" type="GridContainer" parent="GUILayer/GUI"]
+visible = false
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -264,6 +266,7 @@ offset_bottom = 40.0
 columns = 10
 
 [node name="UpgradesLabel" type="Label" parent="GUILayer/GUI"]
+visible = false
 layout_mode = 0
 offset_left = 10.0
 offset_top = 124.0
@@ -275,6 +278,7 @@ theme_override_colors/font_color = Color(1, 0.82, 0.2, 1)
 text = "MELHORIAS"
 
 [node name="CollectedUpgrades" type="GridContainer" parent="GUILayer/GUI"]
+visible = false
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
