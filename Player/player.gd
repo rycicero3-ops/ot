@@ -138,11 +138,12 @@ func movement():
 	elif mov.x < 0:
 		last_facing_left = true
 
-	if visual.animation != "attack" or not visual.is_playing():
-		visual.flip_h = last_facing_left
-		if has_magrela:
+	visual.flip_h = last_facing_left
+	if has_magrela:
+		if visual.animation != "magrela":
 			visual.play("magrela")
-		elif mov != Vector2.ZERO:
+	elif visual.animation != "attack" or not visual.is_playing():
+		if mov != Vector2.ZERO:
 			visual.play("run")
 		else:
 			visual.play("idle")
@@ -181,7 +182,7 @@ func _on_ice_spear_attack_timer_timeout():
 		var icespear_attack = iceSpear.instantiate()
 		icespear_attack.global_position = global_position
 		icespear_attack.target = get_random_target()
-		if not dying:
+		if not dying and not has_magrela:
 			# O ataque respeita a última direção horizontal do movimento do jogador.
 			visual.flip_h = last_facing_left
 			if visual.animation != "attack" or not visual.is_playing():
