@@ -7,8 +7,8 @@
 [ext_resource type="AudioStream" uid="uid://bi7t7cjthnhhc" path="res://Audio/SoundEffect/enemy_hit.ogg" id="5_h3y3s"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_24u87"]
-radius = 7.0
-height = 34.0
+radius = 10.0
+height = 54.0
 
 [sub_resource type="Animation" id="Animation_xfnyu"]
 length = 0.001
@@ -49,10 +49,10 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rborl"]
-size = Vector2(24, 44)
+size = Vector2(40, 70)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ucec4"]
-size = Vector2(22, 30)
+size = Vector2(30, 42)
 
 [node name="enemy_juggernaut" type="CharacterBody2D"]
 collision_layer = 5
@@ -66,7 +66,7 @@ experience = 100
 enemy_damage = 16
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.07, 0.07)
+scale = Vector2(0.12, 0.12)
 texture = ExtResource("2_hyeot")
 hframes = 4
 
