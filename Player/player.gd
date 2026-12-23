@@ -11,6 +11,7 @@ var movement_speed = 40.0
 var hp = 80
 var maxhp = 80
 var last_movement = Vector2.UP
+var last_facing_left = false
 var time = 0
 
 var experience = 0
@@ -133,8 +134,10 @@ func movement():
 		last_movement = mov
 	if visual.animation != "attack" or not visual.is_playing():
 		if mov.x > 0:
+			last_facing_left = false
 			visual.flip_h = false
 		elif mov.x < 0:
+			last_facing_left = true
 			visual.flip_h = true
 		if mov != Vector2.ZERO:
 			visual.play("run")
@@ -173,12 +176,13 @@ func _on_ice_spear_timer_timeout():
 func _on_ice_spear_attack_timer_timeout():
 	if icespear_ammo > 0:
 		var icespear_attack = iceSpear.instantiate()
-		icespear_attack.position = position
+		icespear_attack.global_position = global_position
 		icespear_attack.target = get_random_target()
 		if not dying:
 			var aim = icespear_attack.target - global_position
 			if abs(aim.x) > 0.1:
-				visual.flip_h = aim.x < 0
+				last_facing_left = aim.x < 0
+			visual.flip_h = last_facing_left
 			if visual.animation != "attack" or not visual.is_playing():
 				visual.play("attack")
 				visual.frame = 0
