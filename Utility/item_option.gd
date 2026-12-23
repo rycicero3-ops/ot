@@ -18,7 +18,13 @@ func _ready():
 	lblName.text = UpgradeDb.UPGRADES[item]["displayname"]
 	lblDescription.text = UpgradeDb.UPGRADES[item]["details"]
 	lblLevel.text = UpgradeDb.UPGRADES[item]["level"]
-	itemIcon.texture = load(UpgradeDb.UPGRADES[item]["icon"])
+	if item == "magrela":
+		var magrela_icon = AtlasTexture.new()
+		magrela_icon.atlas = load(UpgradeDb.UPGRADES[item]["icon"])
+		magrela_icon.region = Rect2(0, 0, 432, 520)
+		itemIcon.texture = magrela_icon
+	else:
+		itemIcon.texture = load(UpgradeDb.UPGRADES[item]["icon"])
 	
 func _input(event):
 	if event.is_action("click"):
