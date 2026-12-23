@@ -56,4 +56,7 @@ func get_random_position():
 	
 	var x_spawn = randf_range(spawn_pos1.x, spawn_pos2.x)
 	var y_spawn = randf_range(spawn_pos1.y,spawn_pos2.y)
-	return Vector2(x_spawn,y_spawn)
+	var spawn_point = Vector2(x_spawn,y_spawn)
+	if get_parent().has_method("keep_spawn_inside"):
+		return get_parent().keep_spawn_inside(spawn_point)
+	return spawn_point
