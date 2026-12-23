@@ -1,6 +1,10 @@
 extends CharacterBody2D
 
 
+const CustomVisual = preload("res://Utility/custom_visual.gd")
+var visual: AnimatedSprite2D
+var dying = false
+
 var movement_speed = 40.0
 var hp = 80
 var maxhp = 80
@@ -78,32 +82,34 @@ var enemy_close = []
 signal playerdeath
 
 func _ready():
+	visual = CustomVisual.make_player()
+	add_child(visual)
+	sprite.hide()
 	upgrade_character("icespear1")
 	attack()
 	set_expbar(experience, calculate_experiencecap())
 	_on_hurt_box_hurt(0,0,0)
 
 func _physics_process(delta):
-	movement()
+	if not dying:
+		movement()
 
 func movement():
 	var x_mov = Input.get_action_strength("right") - Input.get_action_strength("left")
 	var y_mov = Input.get_action_strength("down") - Input.get_action_strength("up")
 	var mov = Vector2(x_mov,y_mov)
-	if mov.x > 0:
-		sprite.flip_h = true
-	elif mov.x < 0:
-		sprite.flip_h = false
-
 	if mov != Vector2.ZERO:
 		last_movement = mov
-		if walkTimer.is_stopped():
-			if sprite.frame >= sprite.hframes - 1:
-				sprite.frame = 0
-			else:
-				sprite.frame += 1
-			walkTimer.start()
-	
+	if visual.animation != "attack" or not visual.is_playing():
+		if mov.x > 0:
+			visual.flip_h = false
+		elif mov.x < 0:
+			visual.flip_h = true
+		if mov != Vector2.ZERO:
+			visual.play("run")
+		else:
+			visual.play("idle")
+
 	velocity = mov.normalized()*movement_speed
 	move_and_slide()
 
@@ -120,6 +126,8 @@ func attack():
 		spawn_javelin()
 
 func _on_hurt_box_hurt(damage, _angle, _knockback):
+	if dying:
+		return
 	hp -= clamp(damage-armor, 1.0, 999.0)
 	healthBar.max_value = maxhp
 	healthBar.value = hp
@@ -136,6 +144,13 @@ func _on_ice_spear_attack_timer_timeout():
 		var icespear_attack = iceSpear.instantiate()
 		icespear_attack.position = position
 		icespear_attack.target = get_random_target()
+		if not dying:
+			var aim = icespear_attack.target - global_position
+			if abs(aim.x) > 0.1:
+				visual.flip_h = aim.x < 0
+			if visual.animation != "attack" or not visual.is_playing():
+				visual.play("attack")
+				visual.frame = 0
 		icespear_attack.level = icespear_level
 		add_child(icespear_attack)
 		icespear_ammo -= 1
@@ -357,6 +372,12 @@ func adjust_gui_collection(upgrade):
 					collectedUpgrades.add_child(new_item)
 
 func death():
+	if dying:
+		return
+	dying = true
+	if hp <= 0:
+		visual.process_mode = Node.PROCESS_MODE_ALWAYS
+		visual.play("death")
 	deathPanel.visible = true
 	emit_signal("playerdeath")
 	get_tree().paused = true
