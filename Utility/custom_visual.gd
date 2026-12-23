@@ -45,7 +45,7 @@ static func make_player() -> AnimatedSprite2D:
 		for frame_index in range(4):
 			var bike_frame = AtlasTexture.new()
 			bike_frame.atlas = bike_sheet
-			bike_frame.region = Rect2(frame_index * 448, 0, 448, 448)
+			bike_frame.region = Rect2(frame_index * 432, 0, 432, 576)
 			player_frames.add_frame("magrela", bike_frame)
 	var node = AnimatedSprite2D.new()
 	node.sprite_frames = player_frames
