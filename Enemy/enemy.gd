@@ -36,6 +36,11 @@ func _ready():
 		visual = CustomVisual.make_lula()
 		add_child(visual)
 		sprite.hide()
+	elif scene_file_path == "res://Enemy/enemy_super.tscn":
+		visual = CustomVisual.make_mister_esquemas()
+		visual.animation_finished.connect(_on_custom_visual_animation_finished)
+		add_child(visual)
+		sprite.hide()
 	else:
 		anim.play("walk")
 	hitBox.damage = enemy_damage
@@ -57,6 +62,8 @@ func _physics_process(_delta):
 	velocity += knockback
 	move_and_slide()
 	
+	if is_instance_valid(visual) and visual.animation == "hurt" and visual.is_playing():
+		return
 	if direction.x > 0.1:
 		sprite.flip_h = true
 		if is_instance_valid(visual):
@@ -72,16 +79,12 @@ func death():
 	dying = true
 	emit_signal("remove_from_array",self)
 	if is_instance_valid(visual):
-		var corpse: AnimatedSprite2D
-		if scene_file_path == "res://Enemy/enemy_juggernaut.tscn":
-			corpse = CustomVisual.make_lula()
-			corpse.sprite_frames = visual.sprite_frames
-			corpse.scale = visual.scale
-			corpse.position = visual.position + position
-		else:
-			corpse = CustomVisual.make_enemy()
-			corpse.position = position
+		var corpse = AnimatedSprite2D.new()
+		corpse.sprite_frames = visual.sprite_frames
+		corpse.scale = visual.scale
+		corpse.global_position = visual.global_position
 		corpse.flip_h = visual.flip_h
+		corpse.z_index = visual.z_index
 		corpse.play("death")
 		corpse.animation_finished.connect(corpse.queue_free)
 		get_parent().call_deferred("add_child", corpse)
@@ -102,4 +105,10 @@ func _on_hurt_box_hurt(damage, angle, knockback_amount):
 	if hp <= 0:
 		death()
 	else:
+		if scene_file_path == "res://Enemy/enemy_super.tscn" and is_instance_valid(visual):
+			visual.play("hurt")
 		snd_hit.play()
+
+func _on_custom_visual_animation_finished():
+	if not dying and is_instance_valid(visual) and visual.animation == "hurt":
+		visual.play("run")
