@@ -1,14 +1,14 @@
 [gd_scene load_steps=12 format=3 uid="uid://hcjnrdsb563h"]
 
 [ext_resource type="Script" path="res://Enemy/enemy.gd" id="1_r5pfe"]
-[ext_resource type="Texture2D" uid="uid://blpjl8raquq2s" path="res://Textures/Enemy/juggernaut.png" id="2_hyeot"]
+[ext_resource type="Texture2D" path="res://Textures/custom/enemies/lula_walk_spritesheet.png" id="2_hyeot"]
 [ext_resource type="PackedScene" uid="uid://xy3cvpwdy828" path="res://Utility/hurt_box.tscn" id="3_nvgld"]
 [ext_resource type="PackedScene" uid="uid://uhr6mtuisqm1" path="res://Utility/hit_box.tscn" id="4_pe6tj"]
 [ext_resource type="AudioStream" uid="uid://bi7t7cjthnhhc" path="res://Audio/SoundEffect/enemy_hit.ogg" id="5_h3y3s"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_24u87"]
-radius = 4.0
-height = 14.0
+radius = 7.0
+height = 34.0
 
 [sub_resource type="Animation" id="Animation_xfnyu"]
 length = 0.001
@@ -36,10 +36,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3, 0.6),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.12, 0.24, 0.36, 0.48, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 0]
+"values": [0, 1, 2, 3, 2, 1]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_regpg"]
@@ -49,10 +49,10 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rborl"]
-size = Vector2(28, 31)
+size = Vector2(24, 44)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ucec4"]
-size = Vector2(19, 25)
+size = Vector2(22, 30)
 
 [node name="enemy_juggernaut" type="CharacterBody2D"]
 collision_layer = 5
@@ -66,8 +66,9 @@ experience = 100
 enemy_damage = 16
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.07, 0.07)
 texture = ExtResource("2_hyeot")
-hframes = 2
+hframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_24u87")
