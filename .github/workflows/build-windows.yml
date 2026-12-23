@@ -35,17 +35,8 @@ jobs:
 
       - name: Scan exported executable with ClamAV
         run: |
-          sudo apt-get update
-          sudo apt-get install -y clamav
-          mkdir -p "$RUNNER_TEMP/clamav-db"
-          cat > "$RUNNER_TEMP/freshclam.conf" <<EOF
-          DatabaseDirectory $RUNNER_TEMP/clamav-db
-          UpdateLogFile $RUNNER_TEMP/freshclam.log
-          PidFile $RUNNER_TEMP/freshclam.pid
-          DatabaseMirror database.clamav.net
-          EOF
-          freshclam --config-file="$RUNNER_TEMP/freshclam.conf" --stdout
-          clamscan --database="$RUNNER_TEMP/clamav-db" --infected --no-summary build/HenriquezOath.exe
+          sudo freshclam --stdout --log=/dev/null
+          clamscan --infected --no-summary build/HenriquezOath.exe
 
       - name: Generate SHA-256 checksum
         run: |
