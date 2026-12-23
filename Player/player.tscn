@@ -7,8 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://dlx33roiu0vlj" path="res://Textures/GUI/exp_progress.png" id="5_5ive2"]
 [ext_resource type="FontFile" uid="uid://cb4e8g30xxp5u" path="res://Font/tenderness.otf" id="6_okx7u"]
 [ext_resource type="AudioStream" uid="uid://ul8hunj8tl2t" path="res://Audio/SoundEffect/levelup.ogg" id="7_wl7d2"]
-[ext_resource type="Texture2D" uid="uid://cj6a5rhwov14" path="res://Textures/GUI/healthbar.png" id="8_flesq"]
-[ext_resource type="Texture2D" uid="uid://da53mspvqfxq4" path="res://Textures/GUI/health.png" id="9_uker1"]
+[ext_resource type="Texture2D" path="res://Textures/custom/health_frame.svg" id="8_flesq"]
+[ext_resource type="Texture2D" path="res://Textures/custom/health_fill.svg" id="9_uker1"]
 [ext_resource type="AudioStream" uid="uid://bnv76nm5171dn" path="res://Audio/SoundEffect/Victory.wav" id="10_rwm3p"]
 [ext_resource type="AudioStream" uid="uid://ca6physj6mqei" path="res://Audio/SoundEffect/Lose.ogg" id="11_28kfi"]
 [ext_resource type="PackedScene" uid="uid://b7c7gsdx2rkjm" path="res://Utility/basic_button.tscn" id="12_i8esf"]
@@ -127,17 +127,19 @@ text = "Level: 1"
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="HealthBar" type="TextureProgressBar" parent="GUILayer/GUI"]
+[node name="HealthBar" type="TextureProgressBar" parent="."]
 unique_name_in_owner = true
-self_modulate = Color(1, 1, 1, 0.392157)
-layout_mode = 0
-offset_left = 304.0
-offset_top = 157.0
-offset_right = 336.0
-offset_bottom = 165.0
+texture_filter = 1
+z_index = 10
+offset_left = -42.0
+offset_top = -100.0
+offset_right = 42.0
+offset_bottom = -82.0
+mouse_filter = 2
 value = 50.0
-texture_over = ExtResource("8_flesq")
+texture_under = ExtResource("8_flesq")
 texture_progress = ExtResource("9_uker1")
+
 
 [node name="LevelUp" type="Panel" parent="GUILayer/GUI"]
 unique_name_in_owner = true
