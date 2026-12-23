@@ -39,13 +39,13 @@ var additional_attacks = 0
 #IceSpear
 var icespear_ammo = 0
 var icespear_baseammo = 0
-var icespear_attackspeed = 1.5
+var icespear_attackspeed = 0.9
 var icespear_level = 0
 
 #Tornado
 var tornado_ammo = 0
 var tornado_baseammo = 0
-var tornado_attackspeed = 3
+var tornado_attackspeed = 2.0
 var tornado_level = 0
 
 #Javelin
