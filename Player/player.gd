@@ -85,6 +85,7 @@ signal playerdeath
 
 func _ready():
 	visual = CustomVisual.make_player()
+	visual.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(visual)
 	sprite.hide()
 	upgrade_character("icespear1")
@@ -96,20 +97,23 @@ func _input(event):
 	if event.is_action_pressed("pause") and not event.is_echo():
 		if dying or levelPanel.visible:
 			return
-		_toggle_pause()
+		if pause_open:
+			close_pause_menu()
+		else:
+			open_pause_menu()
 
-func _toggle_pause():
-	var pause_panel = get_node("%PausePanel")
-	if pause_panel.visible:
-		pause_panel.hide()
-		get_tree().paused = false
-	else:
-		pause_panel.show()
-		get_tree().paused = true
+func open_pause_menu():
+	pause_open = true
+	get_node("%PausePanel").visible = true
+	get_tree().paused = true
+
+func close_pause_menu():
+	pause_open = false
+	get_node("%PausePanel").visible = false
+	get_tree().paused = false
 
 func _on_pause_resume_pressed():
-	get_node("%PausePanel").hide()
-	get_tree().paused = false
+	close_pause_menu()
 
 func _on_pause_menu_pressed():
 	get_tree().paused = false
