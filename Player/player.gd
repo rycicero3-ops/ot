@@ -248,10 +248,11 @@ func set_expbar(set_value = 1, set_max_value = 100):
 func levelup():
 	sndLevelUp.play()
 	lblLevel.text = str("Level: ",experience_level)
-	var tween = levelPanel.create_tween()
-	tween.tween_property(levelPanel,"position",Vector2(220,50),0.2).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_IN)
-	tween.play()
+	levelPanel.position = Vector2(800,48)
 	levelPanel.visible = true
+	var tween = levelPanel.create_tween()
+	tween.tween_property(levelPanel,"position",Vector2(110,48),0.2).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+	tween.play()
 	var options = 0
 	var optionsmax = 3
 	while options < optionsmax:
@@ -316,7 +317,7 @@ func upgrade_character(upgrade):
 	upgrade_options.clear()
 	collected_upgrades.append(upgrade)
 	levelPanel.visible = false
-	levelPanel.position = Vector2(800,50)
+	levelPanel.position = Vector2(800,48)
 	get_tree().paused = false
 	calculate_experience(0)
 	
