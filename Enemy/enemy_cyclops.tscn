@@ -66,6 +66,7 @@ experience = 5
 enemy_damage = 10
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.07, 0.07)
 texture = ExtResource("2_qrtfd")
 hframes = 1
 
