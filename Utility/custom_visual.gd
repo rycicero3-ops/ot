@@ -38,7 +38,7 @@ static func make_player() -> AnimatedSprite2D:
 			player_frames.add_frame("run", ImageTexture.create_from_image(frame_image))
 		add_frames(player_frames, "attack", PLAYER, [Rect2(962,420,108,225),Rect2(1104,420,105,225),Rect2(1245,420,105,225),Rect2(1390,420,146,225)], Vector2(300,250), 12, false)
 		add_frames(player_frames, "death", PLAYER, [Rect2(350,710,110,240),Rect2(465,750,125,200),Rect2(575,810,150,140),Rect2(695,870,240,80)], Vector2(300,250), 6, false)
-		var bike_path = "res://Textures/custom/skills/Gemini_Generated_Image (2).png"
+		var bike_path = "res://Textures/custom/skills/magrela.png"
 		if ResourceLoader.exists(bike_path):
 			var bike_sheet = load(bike_path) as Texture2D
 			if bike_sheet != null:
