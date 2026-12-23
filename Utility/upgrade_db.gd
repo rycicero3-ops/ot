@@ -245,7 +245,7 @@ const UPGRADES = {
 		"type": "upgrade"
 	},
 	"magrela1": {
-		"icon": "res://Textures/custom/skills/magrela.tres",
+		"icon": "res://Textures/custom/skills/magrela.png",
 		"displayname": "Magrela",
 		"details": "Por 15 segundos, pedala na bicicleta com 200% a mais de velocidade",
 		"level": "Habilidade especial",
