@@ -450,7 +450,7 @@ func death():
 		lblResult.text = "You Win"
 		sndVictory.play()
 	else:
-		lblResult.text = "You Lose"
+		lblResult.text = "Carlos morreu"
 		sndLose.play()
 
 
