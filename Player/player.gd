@@ -130,26 +130,6 @@ func _on_pause_menu_pressed():
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://TitleScreen/menu.tscn")
 
-const TEST_ENEMIES = [
-	"res://Enemy/enemy_kobold_weak.tscn",
-	"res://Enemy/enemy_kobold_strong.tscn",
-	"res://Enemy/enemy_cyclops.tscn",
-	"res://Enemy/enemy_juggernaut.tscn",
-	"res://Enemy/enemy_super.tscn"
-]
-
-func _on_test_enemy_pressed(enemy_index: int):
-	if enemy_index < 0 or enemy_index >= TEST_ENEMIES.size():
-		return
-	var enemy_scene = load(TEST_ENEMIES[enemy_index]) as PackedScene
-	if enemy_scene == null:
-		push_error("Não foi possível carregar o inimigo de teste: " + TEST_ENEMIES[enemy_index])
-		return
-	var enemy_instance = enemy_scene.instantiate()
-	get_tree().current_scene.add_child(enemy_instance)
-	enemy_instance.global_position = global_position + Vector2(120, 0)
-	close_pause_menu()
-
 func _physics_process(delta):
 	if get_tree().paused:
 		return
