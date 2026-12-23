@@ -49,7 +49,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rborl"]
-size = Vector2(55, 86)
+size = Vector2(26, 34)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ucec4"]
 size = Vector2(10, 16)
@@ -61,7 +61,7 @@ motion_mode = 1
 script = ExtResource("1_dnf7l")
 movement_speed = 28.0
 hp = 20
-enemy_damage = 2
+enemy_damage = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_xd60h")
@@ -82,7 +82,7 @@ collision_mask = 4
 HurtBoxType = 1
 
 [node name="CollisionShape2D" parent="HurtBox" index="0"]
-position = Vector2(1, -30)
+position = Vector2(0, 0)
 shape = SubResource("RectangleShape2D_rborl")
 
 [node name="HitBox" parent="." instance=ExtResource("4_e7l5k")]

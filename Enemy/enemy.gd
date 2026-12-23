@@ -5,7 +5,7 @@ extends CharacterBody2D
 @export var hp = 10
 @export var knockback_recovery = 3.5
 @export var experience = 1
-@export var enemy_damage = 1
+@export var enemy_damage = 2
 var knockback = Vector2.ZERO
 const CustomVisual = preload("res://Utility/custom_visual.gd")
 var visual: AnimatedSprite2D
