@@ -33,10 +33,23 @@ jobs:
           godot --headless --editor --path . --import
           godot --headless --path . --export-release "Windows Desktop" build/HenriquezOath.exe
 
+      - name: Scan exported executable with ClamAV
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clamav
+          sudo freshclam
+          clamscan --infected --no-summary build/HenriquezOath.exe
+
+      - name: Generate SHA-256 checksum
+        run: |
+          cd build
+          sha256sum HenriquezOath.exe > HenriquezOath.exe.sha256
+          sha256sum HenriquezOath.exe.sha256
+
       - name: Package build
         run: |
           cd build
-          zip -q HenriquezOath-Windows.zip HenriquezOath.exe
+          zip -q HenriquezOath-Windows.zip HenriquezOath.exe HenriquezOath.exe.sha256
 
       - name: Upload Windows build
         uses: actions/upload-artifact@v4
