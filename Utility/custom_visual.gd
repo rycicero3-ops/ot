@@ -38,6 +38,15 @@ static func make_player() -> AnimatedSprite2D:
 			player_frames.add_frame("run", ImageTexture.create_from_image(frame_image))
 		add_frames(player_frames, "attack", PLAYER, [Rect2(962,420,108,225),Rect2(1104,420,105,225),Rect2(1245,420,105,225),Rect2(1390,420,146,225)], Vector2(300,250), 12, false)
 		add_frames(player_frames, "death", PLAYER, [Rect2(350,710,110,240),Rect2(465,750,125,200),Rect2(575,810,150,140),Rect2(695,870,240,80)], Vector2(300,250), 6, false)
+		var bike_sheet = preload("res://Textures/custom/skills/Gemini_Generated_Image (2).png")
+		player_frames.add_animation("magrela")
+		player_frames.set_animation_speed("magrela", 8)
+		player_frames.set_animation_loop("magrela", true)
+		for frame_index in range(4):
+			var bike_frame = AtlasTexture.new()
+			bike_frame.atlas = bike_sheet
+			bike_frame.region = Rect2(frame_index * 448, 0, 448, 448)
+			player_frames.add_frame("magrela", bike_frame)
 	var node = AnimatedSprite2D.new()
 	node.sprite_frames = player_frames
 	node.scale = Vector2(0.36,0.36) / (PLAYER.get_size()/Vector2(1536,1024))
