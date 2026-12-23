@@ -218,39 +218,91 @@ unique_name_in_owner = true
 process_mode = 3
 visible = false
 layout_mode = 0
-offset_left = 200.0
-offset_top = 75.0
-offset_right = 440.0
-offset_bottom = 285.0
+offset_left = 40.0
+offset_top = 55.0
+offset_right = 600.0
+offset_bottom = 305.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_levelup")
 
 [node name="PauseTitle" type="Label" parent="GUILayer/GUI/PausePanel"]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 12.0
-offset_right = 230.0
-offset_bottom = 48.0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 548.0
+offset_bottom = 42.0
 theme_override_fonts/font = ExtResource("6_okx7u")
 theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(1, 0.82, 0.2, 1)
 text = "PAUSADO"
 horizontal_alignment = 1
 
-[node name="ResumeButton" type = "Button" parent="GUILayer/GUI/PausePanel"]
+[node name="ResumeButton" type="Button" parent="GUILayer/GUI/PausePanel"]
 layout_mode = 0
-offset_left = 55.0
-offset_top = 75.0
-offset_right = 185.0
+offset_left = 25.0
+offset_top = 72.0
+offset_right = 225.0
 offset_bottom = 112.0
 text = "Continuar"
 
-[node name="MenuButton" type = "Button" parent="GUILayer/GUI/PausePanel"]
+[node name="MenuButton" type="Button" parent="GUILayer/GUI/PausePanel"]
 layout_mode = 0
-offset_left = 55.0
-offset_top = 130.0
-offset_right = 185.0
-offset_bottom = 167.0
+offset_left = 25.0
+offset_top = 126.0
+offset_right = 225.0
+offset_bottom = 166.0
 text = "Menu principal"
+
+[node name="TestTitle" type="Label" parent="GUILayer/GUI/PausePanel"]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 52.0
+offset_right = 535.0
+offset_bottom = 78.0
+theme_override_fonts/font = ExtResource("6_okx7u")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 0.82, 0.2, 1)
+text = "TESTAR INIMIGOS"
+horizontal_alignment = 1
+
+[node name="TestEnemy1" type="Button" parent="GUILayer/GUI/PausePanel"]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 82.0
+offset_right = 520.0
+offset_bottom = 112.0
+text = "1 - Kobold"
+
+[node name="TestEnemy2" type="Button" parent="GUILayer/GUI/PausePanel"]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 116.0
+offset_right = 520.0
+offset_bottom = 146.0
+text = "2 - Kobold de Pregos"
+
+[node name="TestEnemy3" type="Button" parent="GUILayer/GUI/PausePanel"]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 150.0
+offset_right = 520.0
+offset_bottom = 180.0
+text = "3 - Cyclops"
+
+[node name="TestEnemy4" type="Button" parent="GUILayer/GUI/PausePanel"]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 184.0
+offset_right = 520.0
+offset_bottom = 214.0
+text = "4 - Lula (Juggernaut)"
+
+[node name="TestEnemy5" type="Button" parent="GUILayer/GUI/PausePanel"]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 218.0
+offset_right = 520.0
+offset_bottom = 248.0
+text = "5 - Super"
 
 [node name="DeathPanel" type="Panel" parent="GUILayer/GUI"]
 unique_name_in_owner = true
@@ -349,6 +401,11 @@ columns = 10
 
 [connection signal="pressed" from="GUILayer/GUI/PausePanel/ResumeButton" to="." method="_on_pause_resume_pressed"]
 [connection signal="pressed" from="GUILayer/GUI/PausePanel/MenuButton" to="." method="_on_pause_menu_pressed"]
+[connection signal="pressed" from="GUILayer/GUI/PausePanel/TestEnemy1" to="." method="_on_test_enemy_pressed" binds=[0]]
+[connection signal="pressed" from="GUILayer/GUI/PausePanel/TestEnemy2" to="." method="_on_test_enemy_pressed" binds=[1]]
+[connection signal="pressed" from="GUILayer/GUI/PausePanel/TestEnemy3" to="." method="_on_test_enemy_pressed" binds=[2]]
+[connection signal="pressed" from="GUILayer/GUI/PausePanel/TestEnemy4" to="." method="_on_test_enemy_pressed" binds=[3]]
+[connection signal="pressed" from="GUILayer/GUI/PausePanel/TestEnemy5" to="." method="_on_test_enemy_pressed" binds=[4]]
 [connection signal="hurt" from="HurtBox" to="." method="_on_hurt_box_hurt"]
 [connection signal="timeout" from="Attack/IceSpearTimer" to="." method="_on_ice_spear_timer_timeout"]
 [connection signal="timeout" from="Attack/IceSpearTimer/IceSpearAttackTimer" to="." method="_on_ice_spear_attack_timer_timeout"]
