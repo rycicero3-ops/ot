@@ -100,3 +100,42 @@ static func make_enemy() -> AnimatedSprite2D:
 	node.position.y = -30
 	node.play("run")
 	return node
+
+
+static var mister_esquemas_frames: SpriteFrames
+
+static func make_mister_esquemas() -> AnimatedSprite2D:
+	if mister_esquemas_frames == null:
+		mister_esquemas_frames = SpriteFrames.new()
+		var sheet = preload("res://Textures/custom/enemies/mister esquemas final boss.png")
+		var frame_size = Vector2(224, 252)
+		mister_esquemas_frames.add_animation("run")
+		mister_esquemas_frames.set_animation_speed("run", 8)
+		mister_esquemas_frames.set_animation_loop("run", true)
+		for frame_index in range(6):
+			var frame = AtlasTexture.new()
+			frame.atlas = sheet
+			frame.region = Rect2(Vector2(frame_index * frame_size.x, 0), frame_size)
+			mister_esquemas_frames.add_frame("run", frame)
+		mister_esquemas_frames.add_animation("hurt")
+		mister_esquemas_frames.set_animation_speed("hurt", 8)
+		mister_esquemas_frames.set_animation_loop("hurt", false)
+		for frame_index in range(4):
+			var frame = AtlasTexture.new()
+			frame.atlas = sheet
+			frame.region = Rect2(Vector2(frame_index * frame_size.x, frame_size.y), frame_size)
+			mister_esquemas_frames.add_frame("hurt", frame)
+		mister_esquemas_frames.add_animation("death")
+		mister_esquemas_frames.set_animation_speed("death", 6)
+		mister_esquemas_frames.set_animation_loop("death", false)
+		for frame_index in range(6):
+			var frame = AtlasTexture.new()
+			frame.atlas = sheet
+			frame.region = Rect2(Vector2(frame_index * frame_size.x, frame_size.y * 2), frame_size)
+			mister_esquemas_frames.add_frame("death", frame)
+	var node = AnimatedSprite2D.new()
+	node.sprite_frames = mister_esquemas_frames
+	node.scale = Vector2(0.9, 0.9)
+	node.position.y = -82
+	node.play("run")
+	return node
