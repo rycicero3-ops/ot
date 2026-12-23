@@ -132,13 +132,13 @@ func movement():
 	var mov = Vector2(x_mov,y_mov)
 	if mov != Vector2.ZERO:
 		last_movement = mov
+	if mov.x > 0:
+		last_facing_left = false
+	elif mov.x < 0:
+		last_facing_left = true
+
 	if visual.animation != "attack" or not visual.is_playing():
-		if mov.x > 0:
-			last_facing_left = false
-			visual.flip_h = false
-		elif mov.x < 0:
-			last_facing_left = true
-			visual.flip_h = true
+		visual.flip_h = last_facing_left
 		if mov != Vector2.ZERO:
 			visual.play("run")
 		else:
@@ -179,9 +179,7 @@ func _on_ice_spear_attack_timer_timeout():
 		icespear_attack.global_position = global_position
 		icespear_attack.target = get_random_target()
 		if not dying:
-			var aim = icespear_attack.target - global_position
-			if abs(aim.x) > 0.1:
-				last_facing_left = aim.x < 0
+			# O ataque respeita a última direção horizontal do movimento do jogador.
 			visual.flip_h = last_facing_left
 			if visual.animation != "attack" or not visual.is_playing():
 				visual.play("attack")
