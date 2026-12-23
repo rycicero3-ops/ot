@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+var pause_open = false
+
 
 const CustomVisual = preload("res://Utility/custom_visual.gd")
 var visual: AnimatedSprite2D
@@ -91,8 +93,37 @@ func _ready():
 	_on_hurt_box_hurt(0,0,0)
 
 func _physics_process(delta):
+	if get_tree().paused:
+		return
 	if not dying:
 		movement()
+
+func _unhandled_input(event):
+	if event.is_action_pressed("pause") and not event.is_echo():
+		if dying or levelPanel.visible:
+			return
+		if pause_open:
+			close_pause_menu()
+		else:
+			open_pause_menu()
+		get_viewport().set_input_as_handled()
+
+func open_pause_menu():
+	pause_open = true
+	get_node("%PausePanel").visible = true
+	get_tree().paused = true
+
+func close_pause_menu():
+	pause_open = false
+	get_node("%PausePanel").visible = false
+	get_tree().paused = false
+
+func _on_pause_resume_pressed():
+	close_pause_menu()
+
+func _on_pause_menu_pressed():
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://TitleScreen/menu.tscn")
 
 func movement():
 	var x_mov = Input.get_action_strength("right") - Input.get_action_strength("left")
