@@ -244,6 +244,14 @@ const UPGRADES = {
 		"prerequisite": ["ring1"],
 		"type": "upgrade"
 	},
+	"magrela": {
+		"icon": "res://Textures/custom/skills/magrela.png",
+		"displayname": "Magrela",
+		"details": "Pedale! Aumenta a velocidade de movimento em 200%",
+		"level": "Passive",
+		"prerequisite": [],
+		"type": "upgrade"
+	},
 	"food": {
 		"icon": ICON_PATH + "chunk.png",
 		"displayname": "Food",
