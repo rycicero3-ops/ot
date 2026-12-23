@@ -7,6 +7,9 @@ extends CharacterBody2D
 @export var experience = 1
 @export var enemy_damage = 1
 var knockback = Vector2.ZERO
+const CustomVisual = preload("res://Utility/custom_visual.gd")
+var visual: AnimatedSprite2D
+var dying = false
 
 @onready var player = get_tree().get_first_node_in_group("player")
 @onready var loot_base = get_tree().get_first_node_in_group("loot")
@@ -22,7 +25,12 @@ signal remove_from_array(object)
 
 
 func _ready():
-	anim.play("walk")
+	if scene_file_path == "res://Enemy/enemy_kobold_weak.tscn":
+		visual = CustomVisual.make_enemy()
+		add_child(visual)
+		sprite.hide()
+	else:
+		anim.play("walk")
 	hitBox.damage = enemy_damage
 
 func _physics_process(_delta):
@@ -34,15 +42,30 @@ func _physics_process(_delta):
 	
 	if direction.x > 0.1:
 		sprite.flip_h = true
+		if is_instance_valid(visual):
+			visual.flip_h = false
 	elif direction.x < -0.1:
 		sprite.flip_h = false
+		if is_instance_valid(visual):
+			visual.flip_h = true
 
 func death():
+	if dying:
+		return
+	dying = true
 	emit_signal("remove_from_array",self)
-	var enemy_death = death_anim.instantiate()
-	enemy_death.scale = sprite.scale
-	enemy_death.global_position = global_position
-	get_parent().call_deferred("add_child",enemy_death)
+	if is_instance_valid(visual):
+		var corpse = CustomVisual.make_enemy()
+		corpse.position = position
+		corpse.flip_h = visual.flip_h
+		corpse.play("death")
+		corpse.animation_finished.connect(corpse.queue_free)
+		get_parent().call_deferred("add_child", corpse)
+	else:
+		var enemy_death = death_anim.instantiate()
+		enemy_death.scale = sprite.scale
+		enemy_death.global_position = global_position
+		get_parent().call_deferred("add_child",enemy_death)
 	var new_gem = exp_gem.instantiate()
 	new_gem.global_position = global_position
 	new_gem.experience = experience
