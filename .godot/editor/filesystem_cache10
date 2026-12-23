@@ -1,5 +1,5 @@
 6d3b77f294a95ad2bb592a87da89201d
-::res://::1798032288
+::res://::1798033086
 icon.svg::CompressedTexture2D::1730451811002220422::1717904380::1798027763::1::::<><><>0<>0<>5beb62812e19bc6191386e4ca3148f18<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 ::res://Audio/::1798027591
 ::res://Audio/GUI/::1798027763
@@ -32,8 +32,8 @@ tenderness.otf::FontFile::4903199324624063636::1717904380::1798027763::1::::<><>
 ::res://Objects/::1798027763
 experience_gem.gd::GDScript::8136130994701183698::1717904380::0::1::::<>Area2D<><>0<>0<><>::
 experience_gem.tscn::PackedScene::9107052804146137674::1717904380::0::1::::<><><>0<>0<><>::uid://c2kvist0kqcew::::res://Textures/Items/Gems/Gem_green.png<>res://Objects/experience_gem.gd<>uid://bnm8cttqwefdx::::res://Audio/SoundEffect/collectgem.mp3
-::res://Player/::1798032282
-player.gd::GDScript::5988703933658715224::1798032282::0::1::::<>CharacterBody2D<><>0<>0<><>::
+::res://Player/::1798033080
+player.gd::GDScript::5988703933658715224::1798033080::0::1::::<>CharacterBody2D<><>0<>0<><>::
 player.tscn::PackedScene::8076218025860144563::1798032282::0::1::::<><><>0<>0<><>::res://Player/player.gd<>uid://doa3scrwgj2oq::::res://Textures/Player/player_sprite.png<>uid://xy3cvpwdy828::::res://Utility/hurt_box.tscn<>uid://dx7xx6vfahxlq::::res://Textures/GUI/exp_background.png<>uid://dlx33roiu0vlj::::res://Textures/GUI/exp_progress.png<>uid://cb4e8g30xxp5u::::res://Font/tenderness.otf<>uid://ul8hunj8tl2t::::res://Audio/SoundEffect/levelup.ogg<>res://Textures/custom/health_frame.svg<>res://Textures/custom/health_fill.svg<>uid://bnv76nm5171dn::::res://Audio/SoundEffect/Victory.wav<>uid://ca6physj6mqei::::res://Audio/SoundEffect/Lose.ogg<>uid://b7c7gsdx2rkjm::::res://Utility/basic_button.tscn
 ::res://Player/Attack/::1798032282
 ice_spear.gd::GDScript::2218842001323299844::1798032282::0::1::::<>Area2D<><>0<>0<><>::
@@ -57,7 +57,7 @@ Sprite de Personagem em Animação de Respiração.png::CompressedTexture2D::369
 Spritesheet de Corrida em Pixel Art.png::CompressedTexture2D::7450662036057755485::1797971384::1798028734::1::::<><><>0<>0<>d12687c1abb832ae98dcbb42e04e2aaa<>res://.godot/imported/Spritesheet de Corrida em Pixel Art.png-f61abfd28d56c788cd81e2767ffb2ab8.ctex::
 ::res://Textures/custom/map/::1798029121
 Arena pixelada do McDonald’s.png::CompressedTexture2D::3803298459421613039::1797967549::1798029121::1::::<><><>0<>0<>392a9368d29252872b550db8c3c653c8<>res://.godot/imported/Arena pixelada do McDonald’s.png-637cfdb9bfce4f7421ca96dd1281864b.ctex::
-::res://Textures/custom/skills/::1798031128
+::res://Textures/custom/skills/::1798032791
 apron.tres::AtlasTexture::-1::1798030221::0::1::::<><><>0<>0<><>::res://Textures/custom/skills/Gemini_Generated_Image (1).png
 burger.tres::AtlasTexture::-1::1798030221::0::1::::<><><>0<>0<><>::res://Textures/custom/skills/Gemini_Generated_Image (1).png
 coffee.tres::AtlasTexture::-1::1798030221::0::1::::<><><>0<>0<><>::res://Textures/custom/skills/Gemini_Generated_Image (1).png
@@ -65,6 +65,8 @@ double_combo.tres::AtlasTexture::-1::1798030221::0::1::::<><><>0<>0<><>::res://T
 fries.tres::AtlasTexture::-1::1798030221::0::1::::<><><>0<>0<><>::res://Textures/custom/skills/Gemini_Generated_Image (1).png
 Gemini_Generated_Image (1).png::CompressedTexture2D::2524132791350581023::1798030061::1798031128::1::::<><><>0<>0<>e3a0eec12f6e4a1718050628ee34f6e6<>res://.godot/imported/Gemini_Generated_Image (1).png-8cf43405db15c584407f137f54aee011.ctex::
 knife.tres::AtlasTexture::-1::1798030221::0::1::::<><><>0<>0<><>::res://Textures/custom/skills/Gemini_Generated_Image (1).png
+magrela.png::CompressedTexture2D::5140868220136174501::1798032570::1798032726::1::::<><><>0<>0<>100f30b9e8c60a56e89d7d9904b0bd83<>res://.godot/imported/magrela.png-8954426c23127ed5a636b8591dcaa4f9.ctex::
+magrela.tres::AtlasTexture::-1::1798032791::0::1::::<><><>0<>0<><>::res://Textures/custom/skills/Gemini_Generated_Image (2).png
 oil_tornado.tres::AtlasTexture::-1::1798030221::0::1::::<><><>0<>0<><>::res://Textures/custom/skills/Gemini_Generated_Image (1).png
 sneakers.tres::AtlasTexture::-1::1798030221::0::1::::<><><>0<>0<><>::res://Textures/custom/skills/Gemini_Generated_Image (1).png
 ::res://Textures/Enemy/::1798027763
@@ -106,10 +108,10 @@ player_sprite.png::CompressedTexture2D::8143638214415863808::1717904380::1798027
 ::res://TitleScreen/::1798027763
 menu.gd::GDScript::8009449673980741739::1717904380::0::1::::<>Control<><>0<>0<><>::
 menu.tscn::PackedScene::7349793557437909443::1798027725::0::1::::<><><>0<>0<><>::res://TitleScreen/menu.gd<>res://Textures/Logo/logo.png<>uid://b7c7gsdx2rkjm::::res://Utility/basic_button.tscn
-::res://Utility/::1798031362
+::res://Utility/::1798032934
 basic_button.gd::GDScript::2037049084125761317::1717904380::0::1::::<>Button<><>0<>0<><>::
 basic_button.tscn::PackedScene::4638547045286704830::1717904380::0::1::::<><><>0<>0<><>::uid://bwahs2mtjus02::::res://Audio/GUI/hover.wav<>uid://cb4e8g30xxp5u::::res://Font/tenderness.otf<>res://Utility/basic_button.gd<>uid://dobpqbspunihg::::res://Audio/GUI/click.wav
-custom_visual.gd::GDScript::8791661704519581483::1798029475::0::1::::<>RefCounted<><>0<>0<><>::
+custom_visual.gd::GDScript::8791661704519581483::1798032934::0::1::::<>RefCounted<><>0<>0<><>::
 enemy_spawner.gd::GDScript::2459730022276554009::1798029150::0::1::::<>Node2D<><>0<>0<><>::
 enemy_spawner.tscn::PackedScene::2442299973477263446::1717904380::0::1::::<><><>0<>0<><>::res://Utility/enemy_spawner.gd
 hit_box.gd::GDScript::7397617842971351419::1717904380::0::1::::<>Area2D<><>0<>0<><>::
@@ -119,7 +121,7 @@ hurt_box.tscn::PackedScene::1665593244324440235::1717904380::0::1::::<><><>0<>0<
 item_option.gd::GDScript::6058596394267725258::1717904380::0::1::::<>ColorRect<><>0<>0<><>::
 item_option.tscn::PackedScene::4470608249998982266::1798031362::0::1::::<><><>0<>0<><>::uid://bu2son8g2konp::::res://Textures/Items/Weapons/sword.png<>res://Utility/item_option.gd<>uid://cb4e8g30xxp5u::::res://Font/tenderness.otf
 spawn_info.gd::GDScript::9048721272517646049::1717904380::0::1::::Spawn_info<>Resource<><>0<>0<><>::
-upgrade_db.gd::GDScript::6929217994064651414::1798030221::0::1::::<>Node<><>0<>0<><>::
+upgrade_db.gd::GDScript::6929217994064651414::1798032791::0::1::::<>Node<><>0<>0<><>::
 upgrade_db.tscn::PackedScene::8898193193893975824::1717904380::0::1::::<><><>0<>0<><>::res://Utility/upgrade_db.gd
 ::res://World/::1798031099
 arena_bounds.gd::GDScript::4928200424098945268::1798029475::0::1::::<>Node2D<><>0<>0<><>::
