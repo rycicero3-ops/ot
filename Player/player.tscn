@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dncgepmkc4jf4"]
+[gd_scene load_steps=20 format=3 uid="uid://dncgepmkc4jf4"]
 
 [ext_resource type="Script" path="res://Player/player.gd" id="1_37q80"]
 [ext_resource type="Texture2D" uid="uid://doa3scrwgj2oq" path="res://Textures/Player/player_sprite.png" id="1_jefax"]
@@ -243,7 +243,18 @@ text = "00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="WeaponsLabel" type="Label" parent="GUILayer/GUI"]\nlayout_mode = 0\noffset_left = 10.0\noffset_top = 36.0\noffset_right = 150.0\noffset_bottom = 52.0\ntheme_override_fonts/font = ExtResource("6_okx7u")\ntheme_override_font_sizes/font_size = 10\ntheme_override_colors/font_color = Color(1, 0.82, 0.2, 1)\ntext = "ARMAS"\n\n[node name="CollectedWeapons" type="GridContainer" parent="GUILayer/GUI"]
+[node name="WeaponsLabel" type="Label" parent="GUILayer/GUI"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 36.0
+offset_right = 150.0
+offset_bottom = 52.0
+theme_override_fonts/font = ExtResource("6_okx7u")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.82, 0.2, 1)
+text = "ARMAS"
+
+[node name="CollectedWeapons" type="GridContainer" parent="GUILayer/GUI"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
@@ -252,7 +263,18 @@ offset_right = 208.0
 offset_bottom = 40.0
 columns = 10
 
-[node name="UpgradesLabel" type="Label" parent="GUILayer/GUI"]\nlayout_mode = 0\noffset_left = 10.0\noffset_top = 124.0\noffset_right = 150.0\noffset_bottom = 140.0\ntheme_override_fonts/font = ExtResource("6_okx7u")\ntheme_override_font_sizes/font_size = 10\ntheme_override_colors/font_color = Color(1, 0.82, 0.2, 1)\ntext = "MELHORIAS"\n\n[node name="CollectedUpgrades" type="GridContainer" parent="GUILayer/GUI"]
+[node name="UpgradesLabel" type="Label" parent="GUILayer/GUI"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 124.0
+offset_right = 150.0
+offset_bottom = 140.0
+theme_override_fonts/font = ExtResource("6_okx7u")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.82, 0.2, 1)
+text = "MELHORIAS"
+
+[node name="CollectedUpgrades" type="GridContainer" parent="GUILayer/GUI"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 8.0
