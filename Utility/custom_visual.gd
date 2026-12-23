@@ -36,11 +36,12 @@ static func make_player() -> AnimatedSprite2D:
 			var frame_image = Image.create(300, 250, false, Image.FORMAT_RGBA8)
 			frame_image.blit_rect(crop, Rect2i(0, 0, width, 235), Vector2i(roundi((300 - width) / 2.0), 15))
 			player_frames.add_frame("run", ImageTexture.create_from_image(frame_image))
-		add_frames(player_frames, "attack", PLAYER, [Rect2(955,415,150,235),Rect2(1080,415,165,235),Rect2(1215,415,160,235),Rect2(1350,415,186,235)], Vector2(300,250), 12, false)
+		add_frames(player_frames, "attack", PLAYER, [Rect2(962,420,108,225),Rect2(1104,420,105,225),Rect2(1245,420,105,225),Rect2(1390,420,146,225)], Vector2(300,250), 12, false)
 		add_frames(player_frames, "death", PLAYER, [Rect2(350,710,110,240),Rect2(465,750,125,200),Rect2(575,810,150,140),Rect2(695,870,240,80)], Vector2(300,250), 6, false)
 	var node = AnimatedSprite2D.new()
 	node.sprite_frames = player_frames
-	node.scale = Vector2(0.09,0.09) / (PLAYER.get_size()/Vector2(1536,1024))
+	node.scale = Vector2(0.36,0.36) / (PLAYER.get_size()/Vector2(1536,1024))
+	node.position.y = -30
 	node.play("idle")
 	return node
 
@@ -51,6 +52,7 @@ static func make_enemy() -> AnimatedSprite2D:
 		add_frames(enemy_frames, "death", ENEMY, [Rect2(20,560,270,420),Rect2(285,550,330,430),Rect2(590,550,445,430),Rect2(970,730,566,250)], Vector2(570,450), 6, false)
 	var node = AnimatedSprite2D.new()
 	node.sprite_frames = enemy_frames
-	node.scale = Vector2(0.045,0.045) / (ENEMY.get_size()/Vector2(1536,1024))
+	node.scale = Vector2(0.20,0.20) / (ENEMY.get_size()/Vector2(1536,1024))
+	node.position.y = -30
 	node.play("run")
 	return node
