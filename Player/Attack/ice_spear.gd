@@ -2,7 +2,7 @@ extends Area2D
 
 var level = 1
 var hp = 1
-var speed = 100
+var speed = 175
 var damage = 5
 var knockback_amount = 100
 var attack_size = 1.0
@@ -19,7 +19,7 @@ func _ready():
 	match level:
 		1:
 			hp = 1
-			speed = 100
+			speed = 175
 			damage = 5
 			knockback_amount = 100
 			attack_size = 1.0 * (1 + player.spell_size)
