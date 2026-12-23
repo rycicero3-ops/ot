@@ -10,6 +10,8 @@ var knockback = Vector2.ZERO
 const CustomVisual = preload("res://Utility/custom_visual.gd")
 var visual: AnimatedSprite2D
 var dying = false
+var route = PackedVector2Array()
+var route_timer = 0.0
 
 @onready var player = get_tree().get_first_node_in_group("player")
 @onready var loot_base = get_tree().get_first_node_in_group("loot")
@@ -25,6 +27,7 @@ signal remove_from_array(object)
 
 
 func _ready():
+	collision_mask |= 16
 	if scene_file_path == "res://Enemy/enemy_kobold_weak.tscn":
 		visual = CustomVisual.make_enemy()
 		add_child(visual)
@@ -36,6 +39,16 @@ func _ready():
 func _physics_process(_delta):
 	knockback = knockback.move_toward(Vector2.ZERO, knockback_recovery)
 	var direction = global_position.direction_to(player.global_position)
+	var world = get_tree().current_scene
+	if world.has_method("enemy_route"):
+		route_timer -= _delta
+		if route_timer <= 0.0:
+			route = world.enemy_route(global_position, player.global_position)
+			route_timer = 0.4 + randf() * 0.2
+		while route.size() > 1 and global_position.distance_to(world.to_global(route[0])) < 18.0:
+			route.remove_at(0)
+		if route.size() > 1:
+			direction = global_position.direction_to(world.to_global(route[0]))
 	velocity = direction*movement_speed
 	velocity += knockback
 	move_and_slide()
